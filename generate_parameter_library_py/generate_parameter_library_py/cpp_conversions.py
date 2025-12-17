@@ -30,7 +30,7 @@ class CPPConversions:
             'double_array': 'as_double_array()',
             'int_array': 'as_integer_array()',
             'bool_array': 'as_bool_array()',
-            'string': 'as_string()',
+            'string': 'value_to_string()',
             'double': 'as_double()',
             'int': 'as_int()',
             'bool': 'as_bool()',
@@ -38,7 +38,7 @@ class CPPConversions:
             'double_array_fixed': 'as_double_array()',
             'int_array_fixed': 'as_integer_array()',
             'string_array_fixed': 'as_string_array()',
-            'string_fixed': 'as_string()',
+            'string_fixed': 'value_to_string()',
         }
         self.lang_str_value_func = {
             'none': self.no_code,

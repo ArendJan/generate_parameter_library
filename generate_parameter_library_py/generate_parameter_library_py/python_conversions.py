@@ -23,6 +23,8 @@ class PythonConversions:
             'int_array_fixed': lambda defined_type, templates: '[int]',
             'string_array_fixed': lambda defined_type, templates: '[str]',
             'string_fixed': lambda defined_type, templates: 'str',
+            'anystr': lambda defined_type, templates: 'str',
+            'anynumber': lambda defined_type, templates: 'float',
         }
         self.yaml_type_to_as_function = {
             'none': None,
@@ -39,6 +41,8 @@ class PythonConversions:
             'int_array_fixed': 'value',
             'string_array_fixed': 'value',
             'string_fixed': 'value',
+            'anystr': 'value',
+            'anynumber': 'value'
         }
         self.lang_str_value_func = {
             'none': self.no_code,
@@ -55,6 +59,8 @@ class PythonConversions:
             'int_array_fixed': self.int_array_fixed_to_str,
             'string_array_fixed': self.str_array_fixed_to_str,
             'string_fixed': self.str_fixed_to_str,
+            'anystr': self.str_to_str,
+            'anynumber': self.float_to_str
         }
         self.python_val_to_str_func = {
             "<class 'bool'>": self.bool_to_str,

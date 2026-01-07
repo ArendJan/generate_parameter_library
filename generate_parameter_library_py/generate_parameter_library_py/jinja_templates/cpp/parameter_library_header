@@ -241,6 +241,49 @@ struct StackParams {
     void clearUserCallback(){
       user_callback_ = {};
     }
+    std::string get_any_string(rclcpp::Parameter parameter) {
+        // allow any flat parameter, convert to string, throw normal exception on lists
+        switch(parameter.get_type()) {
+            case rclcpp::ParameterType::PARAMETER_BOOL:
+            case rclcpp::ParameterType::PARAMETER_INTEGER:
+            case rclcpp::ParameterType::PARAMETER_DOUBLE:
+            case rclcpp::ParameterType::PARAMETER_STRING:
+                return parameter.value_to_string();
+                break;
+            default:
+                return parameter.as_string(); // This will throw like normal 
+        }
+    }
+
+    // TODO: add these for all validations and any_string type checks.
+    tl::expected<void, std::string> any_bounds(rclcpp::Parameter parameter, double lower, double upper) {
+        double value = get_any_number(parameter);
+        
+        if (value >= lower && value <= upper) {
+            return {};
+        } else {
+            std::ostringstream oss;
+            oss << "Parameter '" << parameter.get_name() << "' with value " << value
+                << " is out of bounds [" << lower << ", " << upper << "]";
+            return tl::unexpected(oss.str());
+        }
+    }
+    double get_any_number(rclcpp::Parameter parameter) {
+        // allow any flat number-like parameter
+        switch(parameter.get_type()) {
+            case rclcpp::ParameterType::PARAMETER_BOOL:
+                return static_cast<double>(parameter.as_bool() ? 1 : 0);
+                break;
+            case rclcpp::ParameterType::PARAMETER_INTEGER:
+                return static_cast<double>(parameter.as_int());
+                break;
+            case rclcpp::ParameterType::PARAMETER_DOUBLE:
+                return parameter.as_double();
+                break;
+            default:
+                throw rclcpp::exceptions::InvalidParameterTypeException(parameter.get_name(), "Parameter is not a number type");
+        }
+    }
 
     private:
       void update_internal_params(Params updated_params) {
